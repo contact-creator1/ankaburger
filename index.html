@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr" style="background-color:#f7f0e0 !important; color-scheme: light !important;">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#f7f0e0">
+<title>Anka Burger — Ugine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#2a1c14;--red:#b3272c;--red-deep:#8e1f23;--gold:#c9962e;--cream:#f7f0e0;--cream-deep:#eee0c4;--white:#fffdf8;--line:rgba(42,28,20,0.13);}
+  *{margin:0;padding:0;box-sizing:border-box;forced-color-adjust:none;}
+  html{scroll-behavior:smooth;color-scheme:light;}
+  body{background-color:var(--cream) !important;color:var(--ink) !important;font-family:'Nunito',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;color-scheme:light;}
+  a{color:inherit;}
+  .eyebrow{font-weight:800;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--red);white-space:nowrap;}
+  h1,h2,h3{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:0.01em;text-transform:uppercase;}
+  header.nav{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:3px solid var(--red);}
+  .nav-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0.8rem 1.5rem;gap:1rem;}
+  .brand{font-family:'Anton',sans-serif;font-size:1.6rem;text-transform:uppercase;}
+  .brand span{color:var(--red);}
+  nav.links{display:flex;gap:1.2rem;overflow-x:auto;scrollbar-width:none;}
+  nav.links::-webkit-scrollbar{display:none;}
+  nav.links a{font-weight:700;font-size:0.7rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;color:#5c4a3a;white-space:nowrap;}
+  .call-btn{font-weight:800;font-size:0.72rem;letter-spacing:0.04em;text-transform:uppercase;background:var(--red);color:var(--white);padding:0.55rem 0.9rem;text-decoration:none;white-space:nowrap;flex-shrink:0;}
+  .hero{background:var(--cream-deep);padding:4.5rem 1.5rem 4rem;text-align:center;}
+  .hero h1{font-size:clamp(3rem,8vw,5.4rem);line-height:1;}
+  .hero h1 span{color:var(--red);}
+  .hero p.sub{font-size:1.02rem;max-width:32rem;margin:1.3rem auto 0;color:#4a3a2c;}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:0.5rem 1.1rem;justify-content:center;margin-top:1.8rem;font-weight:700;font-size:0.78rem;color:#5c4a3a;}
+  .hero .meta span.dot::before{content:"·";margin:0 0.55rem;color:var(--red);}
+  .info-strip{max-width:1180px;margin:0 auto;background:var(--white);display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 16px 36px rgba(42,28,20,0.1);}
+  .info-strip .cell{padding:1.5rem 1.4rem;border-right:1px solid var(--line);}
+  .info-strip .cell:last-child{border-right:none;}
+  .info-strip .cell .eyebrow{display:block;margin-bottom:0.5rem;}
+  .info-strip .cell .val{font-weight:700;font-size:0.92rem;}
+  .info-strip .cell .val small{display:block;font-weight:400;color:#5c4a3a;font-size:0.78rem;margin-top:0.15rem;}
+  section{max-width:1180px;margin:0 auto;padding:5rem 1.5rem;}
+  .section-head{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:2.4rem;padding-bottom:1.1rem;border-bottom:2px solid var(--ink);}
+  .section-head h2{font-size:clamp(2.2rem,4.2vw,3.2rem);}
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5px;background:var(--line);border:1px solid var(--line);}
+  .card{background:var(--white);padding:1.6rem 1.4rem;display:flex;flex-direction:column;gap:0.4rem;}
+  .card .top{display:flex;justify-content:space-between;align-items:baseline;gap:0.8rem;}
+  .card h3{font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;text-transform:none;}
+  .card .price{font-weight:800;font-size:0.9rem;color:var(--red-deep);white-space:nowrap;}
+  .card p{font-size:0.83rem;color:#5c4a3a;}
+  .note{font-size:0.85rem;color:#5c4a3a;margin-top:1.4rem;border-left:3px solid var(--gold);padding-left:0.9rem;}
+  .kids-band{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--red);padding:2rem 1.8rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+  .kids-band h3{color:var(--red-deep);font-size:1.6rem;}
+  .kids-band .amt{font-family:'Anton',sans-serif;font-size:2rem;color:var(--gold);}
+  footer{background:var(--cream-deep);color:#4a3a2c;padding:3.6rem 1.5rem 2.2rem;border-top:3px solid var(--red);}
+  .foot-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2.4rem;padding-bottom:2.2rem;border-bottom:1px solid var(--line);}
+  footer h3{color:var(--ink);font-size:1.9rem;margin-bottom:0.8rem;}
+  .foot-links a{display:block;text-decoration:none;font-size:0.9rem;padding:0.3rem 0;color:#4a3a2c;}
+  .bottom-line{max-width:1180px;margin:1.4rem auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;font-size:0.68rem;color:#8a7060;}
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  @media (max-width:760px){.info-strip{grid-template-columns:1fr 1fr;}.info-strip .cell:nth-child(2){border-right:none;}.info-strip .cell{border-bottom:1px solid var(--line);}section{padding:3.4rem 1.2rem;}.foot-inner{grid-template-columns:1fr;}}
+  @media (prefers-reduced-motion: reduce){.reveal{transition:none;opacity:1;transform:none;}}
+</style>
+</head>
+<body style="background-color:#f7f0e0 !important; color:#2a1c14 !important;">
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">Anka <span>Burger</span></div>
+    <nav class="links">
+      <a href="#woopers">Woopers</a>
+      <a href="#gourmand">Burger Gourmand</a>
+      <a href="#tacos">Tacos & Grillades</a>
+      <a href="#assiettes">Assiettes</a>
+    </nav>
+    <a class="call-btn" href="tel:0953894009">09 53 89 40 09</a>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="eyebrow">Ugine · Burgers, Tacos & Grillades</span>
+  <h1>Anka <span>Burger</span></h1>
+  <p class="sub">Burgers gourmands, French tacos et grillades généreuses, préparés maison au cœur d'Ugine.</p>
+  <div class="meta"><span>4,6 · 163 avis</span><span class="dot">109 Av. de la Libération</span></div>
+</section>
+
+<div class="info-strip reveal">
+  <div class="cell"><span class="eyebrow">Adresse</span><div class="val">109 Av. de la Libération<br><small>73400 Ugine</small></div></div>
+  <div class="cell"><span class="eyebrow">Service</span><div class="val">11h–14h · 17h–22h<br><small>Vendredi : 11h–22h</small></div></div>
+  <div class="cell"><span class="eyebrow">Téléphone</span><div class="val">09 53 89 40 09<br><small>Sur place & à emporter</small></div></div>
+  <div class="cell"><span class="eyebrow">Avis</span><div class="val">4,6 / 5<br><small>163 avis Google</small></div></div>
+</div>
+
+<section id="woopers">
+  <div class="section-head reveal"><h2>Les Woopers</h2><span class="eyebrow">Salade, tomate, oignon, cornichon</span></div>
+  <div class="card-grid reveal">
+    <div class="card"><div class="top"><h3>Woopers</h3><span class="price">6,50 € · Menu 9,50 €</span></div><p>1 steak 90g, cheddar, ketchup, mayonnaise.</p></div>
+    <div class="card"><div class="top"><h3>Woopers Double</h3><span class="price">7,50 € · Menu 10,50 €</span></div><p>2 steaks 90g, 2 cheddars, ketchup, mayonnaise.</p></div>
+    <div class="card"><div class="top"><h3>Woopers Triple</h3><span class="price">8,50 € · Menu 11,50 €</span></div><p>3 steaks 90g, 3 cheddars, ketchup, mayonnaise.</p></div>
+    <div class="card"><div class="top"><h3>Woopers Anka</h3><span class="price">7,50 € · Menu 9,50 €</span></div><p>Poulet pané, steak 90g, 2 cheddars, sauce Anka.</p></div>
+  </div>
+  <p class="note">Menu = petite barquette de frites et boisson 33cl.</p>
+</section>
+
+<section id="gourmand">
+  <div class="section-head reveal"><h2>Burger Gourmand</h2><span class="eyebrow">Nos créations signature</span></div>
+  <div class="card-grid reveal">
+    <div class="card"><div class="top"><h3>Mega Anka</h3><span class="price">7 € · Menu 10 €</span></div><p>2 steaks 45g, 2 cheddars, sauce Big Anka, œuf, bacon, oignon.</p></div>
+    <div class="card"><div class="top"><h3>Double Anka</h3><span class="price">7 € · Menu 10 €</span></div><p>2 steaks 45g, 2 cheddars, sauce Big Anka, œuf, bacon, oignon.</p></div>
+    <div class="card"><div class="top"><h3>Triple Cheese</h3><span class="price">7 € · Menu 10 €</span></div><p>3 steaks 45g, 3 cheddars, sauce ketchup moutarde, oignon, cornichon.</p></div>
+    <div class="card"><div class="top"><h3>Colosse</h3><span class="price">7 € · Menu 10 €</span></div><p>2 steaks 90g, 2 cheddars, sauce Big Anka, œuf, salami, oignon rouge.</p></div>
+  </div>
+</section>
+
+<section id="tacos">
+  <div class="section-head reveal"><h2>French Tacos & Grillades</h2><span class="eyebrow">Sandwichs & spécialités</span></div>
+  <div class="card-grid reveal">
+    <div class="card"><div class="top"><h3>Tacos Simple</h3><span class="price">8 € · Menu 11 €</span></div><p>1 viande au choix.</p></div>
+    <div class="card"><div class="top"><h3>Tacos Maxi</h3><span class="price">10 € · Menu 13 €</span></div><p>3 viandes au choix.</p></div>
+    <div class="card"><div class="top"><h3>Grillade Bœuf</h3><span class="price">12 € · Menu 14 €</span></div></div>
+    <div class="card"><div class="top"><h3>Grillade Poulet</h3><span class="price">8 € · Menu 10 €</span></div></div>
+    <div class="card"><div class="top"><h3>Grillade Kofte</h3><span class="price">8 € · Menu 10 €</span></div></div>
+  </div>
+  <p class="note">Menu = petite barquette de frites et boisson 33cl.</p>
+</section>
+
+<section id="assiettes">
+  <div class="section-head reveal"><h2>Nos Assiettes</h2><span class="eyebrow">Salade, tomate, oignon, frites</span></div>
+  <div class="card-grid reveal">
+    <div class="card"><div class="top"><h3>Assiette Simple</h3><span class="price">15 €</span></div><p>1 viande au choix, salade, tomate, oignon, frites.</p></div>
+    <div class="card"><div class="top"><h3>Assiette du Chef</h3><span class="price">20 €</span></div><p>3 viandes au choix, salade, tomate, oignon, frites.</p></div>
+  </div>
+  <div class="kids-band reveal" style="margin-top:2rem;">
+    <div><h3>Kids Menu</h3><p style="font-size:0.87rem;color:#5c4a3a;margin-top:0.4rem;">Menu enfant complet avec boisson et surprise.</p></div>
+    <div class="amt">6,50 €</div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div><h3>Anka Burger</h3><p>Burgers, tacos et grillades à Ugine, 109 Av. de la Libération.</p></div>
+    <div class="foot-links"><span class="eyebrow">Explorer</span><a href="#woopers">Woopers</a><a href="#gourmand">Burger Gourmand</a><a href="#tacos">Tacos & Grillades</a></div>
+    <div class="foot-links"><span class="eyebrow">Contact</span><a href="tel:0953894009">09 53 89 40 09</a><a href="https://www.google.com/maps/search/?api=1&query=109+Av.+de+la+Lib%C3%A9ration+73400+Ugine" target="_blank" rel="noopener">Itinéraire</a></div>
+  </div>
+  <div class="bottom-line"><span>Anka Burger — Ugine</span><span>Sur place & à emporter</span></div>
+</footer>
+<script>const obs=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in');});},{threshold:0.1});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));</script>
+</body>
+</html>
